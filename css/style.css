@@ -1,0 +1,379 @@
+
+        /* Özelleştirilmiş Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ddeadd;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0d2117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1c3322;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8e1230;
+        }
+        
+        /* Sayfa Görünümü */
+        .page-view {
+            transition: opacity 0.15s ease-in-out;
+        }
+
+        /* ===== MOBİL UYUMLULUK (RESPONSIVE) ===== */
+        /* Dokunmatikte taşan içerikleri engelle */
+        html, body { overflow-x: hidden; max-width: 100%; }
+        img, svg, canvas, video { max-width: 100%; height: auto; }
+
+        /* Güvenli alan (çentikli telefonlar) */
+        body {
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        /* Küçük ekranlarda tipografiyi ölçekle */
+        @media (max-width: 640px) {
+            /* Çok büyük başlıkları sınırla */
+            h1 { font-size: clamp(1.75rem, 7.5vw, 2.5rem) !important; line-height: 1.15 !important; }
+            h2 { font-size: clamp(1.4rem, 6vw, 2rem) !important; line-height: 1.2 !important; }
+
+            /* Sabit genişlikli kutuları ekrana sığdır */
+            .mobil-tam-genislik { width: 100% !important; max-width: 100% !important; }
+
+            /* Dokunma hedeflerini büyüt (en az 44px) */
+            button, a[role="button"], .nav-btn, .mobile-nav-btn { min-height: 40px; }
+
+            /* Yatay kaydırılabilir tablolar */
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+
+        /* Sohbet ve oyun paneli: mobilde tam genişlik */
+        @media (max-width: 640px) {
+            #chatbot-panel {
+                width: calc(100vw - 1.5rem) !important;
+                max-width: calc(100vw - 1.5rem) !important;
+                left: 0.75rem !important;
+                right: 0.75rem !important;
+                max-height: 72vh !important;
+                bottom: 0.75rem !important;
+            }
+            #oyun-panel {
+                width: calc(100vw - 1.5rem) !important;
+                max-width: calc(100vw - 1.5rem) !important;
+                max-height: 78vh !important;
+            }
+            #oyun-sekme {
+                height: 92px !important;
+                width: 40px !important;
+            }
+        }
+
+        /* Çok küçük ekranlar (iPhone SE vb.) */
+        @media (max-width: 380px) {
+            .text-\[13px\] { font-size: 12px !important; }
+            #oyun-sekme { height: 80px !important; width: 36px !important; }
+        }
+
+        /* Yatay mod (telefon yan çevrilince) */
+        @media (max-height: 500px) and (orientation: landscape) {
+            #chatbot-panel { max-height: 90vh !important; }
+            #oyun-panel { max-height: 88vh !important; }
+        }
+
+        /* ===== SAYFA GEÇİŞ ANİMASYONLARI ===== */
+        @keyframes sayfaGirisSag {
+            from { opacity: 0; transform: translate3d(48px, 0, 0) scale(0.985); filter: blur(6px); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1);       filter: blur(0); }
+        }
+        @keyframes sayfaGirisSol {
+            from { opacity: 0; transform: translate3d(-48px, 0, 0) scale(0.985); filter: blur(6px); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1);        filter: blur(0); }
+        }
+        @keyframes sayfaGirisYukari {
+            from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.99); filter: blur(4px); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1);       filter: blur(0); }
+        }
+
+        .page-view.gecis-sag    { animation: sayfaGirisSag    0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .page-view.gecis-sol    { animation: sayfaGirisSol    0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .page-view.gecis-yukari { animation: sayfaGirisYukari 0.40s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        /* ===== YENİ GEÇİŞ: KADEMELİ YUKARI KAYMA ===== */
+        @keyframes kaymaGiris {
+            0%   { opacity: 0; transform: translate3d(0, 70px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .page-view.gecis-kayma {
+            animation: kaymaGiris 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: transform, opacity;
+        }
+
+        /* Sayfa içindeki ana öğeler tek tek, sırayla yukarı kayarak gelir */
+        @keyframes ogeKay {
+            0%   { opacity: 0; transform: translate3d(0, 46px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .page-view.gecis-kayma .gecis-oge {
+            animation: ogeKay 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .page-view.gecis-kayma .gecis-oge:nth-child(1) { animation-delay: 0.04s; }
+        .page-view.gecis-kayma .gecis-oge:nth-child(2) { animation-delay: 0.10s; }
+        .page-view.gecis-kayma .gecis-oge:nth-child(3) { animation-delay: 0.16s; }
+        .page-view.gecis-kayma .gecis-oge:nth-child(4) { animation-delay: 0.22s; }
+        .page-view.gecis-kayma .gecis-oge:nth-child(5) { animation-delay: 0.28s; }
+        .page-view.gecis-kayma .gecis-oge:nth-child(n+6) { animation-delay: 0.34s; }
+
+        /* Menü butonu geçişte kısa bir ışık süpürmesi alır */
+        @keyframes menuIsik {
+            0%   { box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0); }
+            35%  { box-shadow: inset 0 0 22px 0 rgba(255, 255, 255, 0.22); }
+            100% { box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+        .nav-btn.menu-isik, .mobile-nav-btn.menu-isik {
+            animation: menuIsik 0.55s ease-out;
+        }
+
+        /* Sayfa içeriği daha belirgin sıralı belirme */
+
+
+        /* İçerik öğeleri sırayla belirsin */
+        .page-view.gecis-sag .stagger-2,
+        .page-view.gecis-sol .stagger-2,
+        .page-view.gecis-yukari .stagger-2 {
+            animation: sayfaIcerikBelir 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+        }
+        @keyframes sayfaIcerikBelir {
+            from { opacity: 0; transform: translate3d(0, 14px, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
+        /* Sayfa göstergesi geçişte hafifçe vurgulanır */
+        @keyframes gostergeNabiz {
+            0%   { transform: scale(1);    opacity: 0.75; }
+            45%  { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1);    opacity: 1; }
+        }
+        .gosterge-nabiz { animation: gostergeNabiz 0.5s ease-out; }
+
+        /* Hareket azaltma tercihi: animasyonları kapat */
+        @media (prefers-reduced-motion: reduce) {
+            .page-view.gecis-kayma,
+            .page-view.gecis-kayma .gecis-oge,
+            .nav-btn.menu-isik,
+            .mobile-nav-btn.menu-isik,
+            .gosterge-nabiz {
+                animation: none !important;
+            }
+        }
+
+        /* Ana Sayfa Sade & Performanslı Animasyonlar (Yalnızca transform & opacity) */
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes heroCardEnter {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 18px, 0) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes ambientDrift {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(12px, -14px, 0) scale(1.04);
+            }
+        }
+
+        @keyframes ambientGlow {
+            0%, 100% {
+                opacity: 0.28;
+            }
+            50% {
+                opacity: 0.44;
+            }
+        }
+
+        .hero-enter {
+            animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .hero-enter-card {
+            animation: heroCardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+        }
+        .hero-delay-1 { animation-delay: 0.04s; }
+        .hero-delay-2 { animation-delay: 0.10s; }
+        .hero-delay-3 { animation-delay: 0.16s; }
+        .hero-delay-4 { animation-delay: 0.22s; }
+        .hero-delay-5 { animation-delay: 0.28s; }
+        .hero-delay-6 { animation-delay: 0.34s; }
+
+        .ambient-drift {
+            animation: ambientDrift 14s ease-in-out infinite;
+            will-change: transform;
+        }
+        .ambient-drift-reverse {
+            animation: ambientDrift 18s ease-in-out infinite reverse;
+            will-change: transform;
+        }
+        .ambient-glow {
+            animation: ambientGlow 6s ease-in-out infinite;
+            will-change: opacity;
+        }
+
+        /* Sağ Alt Yapay Zeka Sohbet Asistanı Animasyonları */
+        @keyframes chatbotFloat {
+            0%, 100% {
+                transform: translate3d(0, 0, 0);
+            }
+            50% {
+                transform: translate3d(0, -5px, 0);
+            }
+        }
+
+        @keyframes chatbotPulseRing {
+            0% {
+                opacity: 0.55;
+                transform: scale(1);
+            }
+            75%, 100% {
+                opacity: 0;
+                transform: scale(1.38);
+            }
+        }
+
+        @keyframes chatbotTypingDot {
+            0%, 80%, 100% {
+                opacity: 0.35;
+                transform: translate3d(0, 0, 0);
+            }
+            40% {
+                opacity: 1;
+                transform: translate3d(0, -4px, 0);
+            }
+        }
+
+        .chatbot-float {
+            animation: chatbotFloat 3.4s ease-in-out infinite;
+            will-change: transform;
+        }
+        .chatbot-float.is-open {
+            animation: none;
+        }
+        .chatbot-pulse-ring {
+            animation: chatbotPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            will-change: transform, opacity;
+        }
+        .chatbot-dot-1 { animation: chatbotTypingDot 1.2s ease-in-out infinite; }
+        .chatbot-dot-2 { animation: chatbotTypingDot 1.2s ease-in-out 0.16s infinite; }
+        .chatbot-dot-3 { animation: chatbotTypingDot 1.2s ease-in-out 0.32s infinite; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-enter,
+            .hero-enter-card,
+            .ambient-drift,
+            .ambient-drift-reverse,
+            .ambient-glow,
+            .chatbot-float,
+            .chatbot-pulse-ring,
+            .chatbot-dot-1,
+            .chatbot-dot-2,
+            .chatbot-dot-3 {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    
+        /* ================= ERİŞİLEBİLİRLİK (A11Y) ================= */
+        /* Klavye ile gezinirken her etkileşimli öğede net odak halkası */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 3px solid #8E1230 !important;
+            outline-offset: 3px !important;
+            border-radius: 8px;
+        }
+        /* Koyu zeminlerde bordo halka; açık temada koyu yeşil halka kullanılır */
+        html:not(.dark) a:focus-visible,
+        html:not(.dark) button:focus-visible,
+        html:not(.dark) input:focus-visible,
+        html:not(.dark) textarea:focus-visible,
+        html:not(.dark) [tabindex]:focus-visible {
+            outline: 3px solid #1C3322 !important;
+            outline-offset: 3px !important;
+        }
+        /* Fare kullanıcıları için odak halkasını gizle (sadece klavyede görünür) */
+        a:focus:not(:focus-visible),
+        button:focus:not(:focus-visible) { outline: none !important; }
+
+        /* İçeriğe geç bağlantısı: varsayılan olarak gizli */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+        }
+        .sr-only.focus\:not-sr-only:focus {
+            position: fixed; width: auto; height: auto; padding: 0.75rem 1.25rem;
+            margin: 0; overflow: visible; clip: auto; white-space: normal;
+        }
+
+        /* Yüksek kontrast tercih edenler için kenarlıkları belirginleştir */
+        @media (prefers-contrast: more) {
+            a, button, input, textarea { border-color: currentColor !important; }
+            .card-hover, [class*="border-"] { border-width: 2px !important; }
+        }
+
+        /* Hareket azaltma tercihi: tüm animasyon ve geçişleri kapat */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Zorunlu alan hatası: görsel + erişilebilir işaret */
+        [aria-invalid="true"] {
+            border-color: #b91c1c !important;
+            box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.25) !important;
+        }
+        .alan-hatasi {
+            display: block; margin-top: 0.35rem; font-size: 0.75rem;
+            font-weight: 700; color: #b91c1c;
+        }
+        html.dark .alan-hatasi { color: #fca5a5; }
+
+        /* Bağlantı ve butonlar için minimum 44x44 dokunma alanı (WCAG 2.5.5) */
+        .dokunma-alani { min-width: 44px; min-height: 44px; }
+
+        /* Satır aralığı ve okunabilirlik iyileştirmesi */
+        p, li { line-height: 1.7; }

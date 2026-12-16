@@ -1,0 +1,148 @@
+        <!-- ==================== 7. SAYFA: GALERİ ==================== -->
+        <div id="page-galeri" class="page-view hidden">
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                    <span class="text-xs font-bold tracking-widest text-charcoal-700 dark:text-cream-300 uppercase"><span data-i18n="t334">Galeri</span></span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-academic-900 dark:text-academic-50 tracking-tight"><span data-i18n="t335">Çalışmalardan Kareler</span></h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-charcoal-800 via-sage-500 to-cream-300 mx-auto rounded-full"></div>
+                    <p class="text-academic-600 dark:text-academic-400 text-sm sm:text-base"><span data-i18n="t336">Projelerden ekran görüntüleri, şemalar ve çalışma anları.</span></p>
+                </div>
+
+                <!-- Filtre düğmeleri -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-8" role="group" aria-label="Galeri kategorileri">
+                    <button type="button" onclick="galeriFiltrele('hepsi', this)" data-galeri-filtre="hepsi"
+                        class="galeri-filtre px-4 py-2 rounded-xl text-xs font-bold bg-charcoal-800 text-cream-50 transition-colors">
+                        <span data-i18n="t337">Hepsi</span>
+                    </button>
+                    <button type="button" onclick="galeriFiltrele('proje', this)" data-galeri-filtre="proje"
+                        class="galeri-filtre px-4 py-2 rounded-xl text-xs font-bold bg-sage-100 dark:bg-academic-900 text-academic-700 dark:text-academic-300 border border-academic-200 dark:border-academic-800 hover:border-charcoal-400 transition-colors">
+                        <span data-i18n="t338">Projeler</span>
+                    </button>
+                    <button type="button" onclick="galeriFiltrele('akademik', this)" data-galeri-filtre="akademik"
+                        class="galeri-filtre px-4 py-2 rounded-xl text-xs font-bold bg-sage-100 dark:bg-academic-900 text-academic-700 dark:text-academic-300 border border-academic-200 dark:border-academic-800 hover:border-charcoal-400 transition-colors">
+                        <span data-i18n="t339">Akademik</span>
+                    </button>
+                    <button type="button" onclick="galeriFiltrele('etkinlik', this)" data-galeri-filtre="etkinlik"
+                        class="galeri-filtre px-4 py-2 rounded-xl text-xs font-bold bg-sage-100 dark:bg-academic-900 text-academic-700 dark:text-academic-300 border border-academic-200 dark:border-academic-800 hover:border-charcoal-400 transition-colors">
+                        <span data-i18n="t340">Etkinlikler</span>
+                    </button>
+                </div>
+
+                <!-- Galeri ızgarası -->
+                <div id="galeri-izgara" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 stagger-2">
+
+                    <figure class="galeri-kart group rounded-2xl overflow-hidden bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 shadow-sm hover:shadow-xl hover:border-charcoal-400/60 transition-all" data-kategori="proje">
+                        <button type="button" onclick="galeriAc(0)" class="block w-full aspect-[11/8] overflow-hidden focus:outline-none" aria-label="Veri tabanı şeması — büyüt">
+                            <img src="" data-galeri-img="veritabani" alt="Öğrenci bilgi sistemi veri tabanı şeması: öğrenci, ders, kayıt ve bölüm tabloları" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </button>
+                        <figcaption class="p-4">
+                            <h3 class="text-sm font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t341">Veri Tabanı Şeması</span></h3>
+                            <p class="text-xs text-academic-500 dark:text-academic-400 mt-1"><span data-i18n="t342">Öğrenci Bilgi Sistemi · 3NF tasarım</span></p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeri-kart group rounded-2xl overflow-hidden bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 shadow-sm hover:shadow-xl hover:border-charcoal-400/60 transition-all" data-kategori="proje">
+                        <button type="button" onclick="galeriAc(1)" class="block w-full aspect-[11/8] overflow-hidden focus:outline-none" aria-label="Kod ekranı — büyüt">
+                            <img src="" data-galeri-img="kod" alt="C# ile yazılmış nesne yönelimli programlama kodu" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </button>
+                        <figcaption class="p-4">
+                            <h3 class="text-sm font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t343">Nesne Yönelimli Kod</span></h3>
+                            <p class="text-xs text-academic-500 dark:text-academic-400 mt-1"><span data-i18n="t344">C# · OOP uygulaması</span></p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeri-kart group rounded-2xl overflow-hidden bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 shadow-sm hover:shadow-xl hover:border-charcoal-400/60 transition-all" data-kategori="proje">
+                        <button type="button" onclick="galeriAc(2)" class="block w-full aspect-[11/8] overflow-hidden focus:outline-none" aria-label="Veri görselleştirme — büyüt">
+                            <img src="" data-galeri-img="veri" alt="Sütun ve çizgi grafiklerinden oluşan veri analizi görselleştirmesi" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </button>
+                        <figcaption class="p-4">
+                            <h3 class="text-sm font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t345">Veri Analizi</span></h3>
+                            <p class="text-xs text-academic-500 dark:text-academic-400 mt-1"><span data-i18n="t346">Python · pandas görselleştirme</span></p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeri-kart group rounded-2xl overflow-hidden bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 shadow-sm hover:shadow-xl hover:border-charcoal-400/60 transition-all" data-kategori="proje">
+                        <button type="button" onclick="galeriAc(3)" class="block w-full aspect-[11/8] overflow-hidden focus:outline-none" aria-label="Sistem mimarisi — büyüt">
+                            <img src="" data-galeri-img="mimari" alt="İstemci, API ve veri tabanı katmanlarından oluşan sistem mimarisi şeması" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </button>
+                        <figcaption class="p-4">
+                            <h3 class="text-sm font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t347">Sistem Mimarisi</span></h3>
+                            <p class="text-xs text-academic-500 dark:text-academic-400 mt-1"><span data-i18n="t348">Katmanlı yapı · güvenlik</span></p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeri-kart group rounded-2xl overflow-hidden bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 shadow-sm hover:shadow-xl hover:border-charcoal-400/60 transition-all" data-kategori="akademik">
+                        <button type="button" onclick="galeriAc(4)" class="block w-full aspect-[11/8] overflow-hidden focus:outline-none" aria-label="Kütüphane kaynakları — büyüt">
+                            <img src="" data-galeri-img="kutuphane" alt="Kütüphane kaynak takip sistemindeki kitap kayıtlarını temsil eden görsel" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </button>
+                        <figcaption class="p-4">
+                            <h3 class="text-sm font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t349">Kütüphane Kaynakları</span></h3>
+                            <p class="text-xs text-academic-500 dark:text-academic-400 mt-1"><span data-i18n="t350">Kaynak takip veri tabanı</span></p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeri-kart group rounded-2xl overflow-hidden bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 shadow-sm hover:shadow-xl hover:border-charcoal-400/60 transition-all" data-kategori="akademik">
+                        <button type="button" onclick="galeriAc(5)" class="block w-full aspect-[11/8] overflow-hidden focus:outline-none" aria-label="Kampüs — büyüt">
+                            <img src="" data-galeri-img="kampus" alt="Mezuniyet kepi ve diploma sembolü" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </button>
+                        <figcaption class="p-4">
+                            <h3 class="text-sm font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t351">Kampüs & Eğitim</span></h3>
+                            <p class="text-xs text-academic-500 dark:text-academic-400 mt-1"><span data-i18n="t352">ZBEÜ · Bilişim Sistemleri</span></p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeri-kart group rounded-2xl overflow-hidden bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 shadow-sm hover:shadow-xl hover:border-charcoal-400/60 transition-all" data-kategori="etkinlik">
+                        <button type="button" onclick="galeriAc(6)" class="block w-full aspect-[11/8] overflow-hidden focus:outline-none" aria-label="Sunum — büyüt">
+                            <img src="" data-galeri-img="sunum" alt="Projeksiyon ekranında slayt sunumu" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </button>
+                        <figcaption class="p-4">
+                            <h3 class="text-sm font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t353">Sunum & Munazara</span></h3>
+                            <p class="text-xs text-academic-500 dark:text-academic-400 mt-1"><span data-i18n="t354">Teknik anlatım · takım çalışması</span></p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="galeri-kart group rounded-2xl overflow-hidden bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 shadow-sm hover:shadow-xl hover:border-charcoal-400/60 transition-all" data-kategori="etkinlik">
+                        <button type="button" onclick="galeriAc(7)" class="block w-full aspect-[11/8] overflow-hidden focus:outline-none" aria-label="Takım çalışması — büyüt">
+                            <img src="" data-galeri-img="takim" alt="Birlikte çalışan bir ekip" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </button>
+                        <figcaption class="p-4">
+                            <h3 class="text-sm font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t355">Takım Çalışması</span></h3>
+                            <p class="text-xs text-academic-500 dark:text-academic-400 mt-1"><span data-i18n="t356">Grup projeleri</span></p>
+                        </figcaption>
+                    </figure>
+
+                </div>
+
+                <p id="galeri-bos" class="hidden text-center text-sm text-academic-500 dark:text-academic-400 py-10"><span data-i18n="t357">Bu kategoride görsel yok.</span></p>
+
+                <!-- Not -->
+                <p class="mt-8 text-center text-[11px] text-academic-400 dark:text-academic-500 leading-relaxed max-w-2xl mx-auto">
+                    <span data-i18n="t358">Görseller temsilîdir ve sayfaya gömülüdür. Kendi fotoğraflarınızı eklemek için dosyadaki görsel yer tutucularını kendi görsellerinizle değiştirebilirsiniz.</span>
+                </p>
+
+            </section>
+        </div>
+
+        <!-- Galeri büyütme (lightbox) -->
+        <div id="galeri-lightbox" class="hidden fixed inset-0 z-[90] bg-charcoal-950/92 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="galeri-lb-baslik" aria-describedby="galeri-lb-aciklama">
+            <button type="button" onclick="galeriKapat()" class="absolute top-4 right-4 p-3 rounded-xl bg-white/10 hover:bg-white/20 text-cream-50 transition-colors" aria-label="Kapat (Esc)">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <button type="button" onclick="galeriGez(-1)" class="absolute left-3 sm:left-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-cream-50 transition-colors" aria-label="Önceki görsel">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+            <button type="button" onclick="galeriGez(1)" class="absolute right-3 sm:right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-cream-50 transition-colors" aria-label="Sonraki görsel">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+
+            <figure class="max-w-3xl w-full">
+                <img id="galeri-lb-img" src="" alt="" class="w-full rounded-2xl shadow-2xl bg-white" />
+                <figcaption class="mt-4 text-center">
+                    <h3 id="galeri-lb-baslik" class="text-base font-bold text-cream-50"></h3>
+                    <p id="galeri-lb-aciklama" class="text-xs text-cream-200/70 mt-1"></p>
+                    <p id="galeri-lb-sayac" class="text-[11px] text-cream-200/50 mt-2" aria-live="polite"></p>
+                </figcaption>
+            </figure>
+        </div>
+

@@ -1,0 +1,156 @@
+    <!-- ==================== OYUN PANELİ (SAĞ TARAF, OVAL SÜRÜKLEME TUTAMACI) ==================== -->
+    <div id="oyun-widget" class="no-print fixed right-0 top-1/2 z-40 flex items-center" style="transform: translateY(-50%);">
+
+        <!-- OVAL Açma / Kapama Sekmesi -->
+        <button id="oyun-sekme" type="button" onclick="oyunPaneliAcKapa()" aria-expanded="false" aria-controls="oyun-panel"
+            aria-label="Oyunlar panelini aç" data-i18n-aria-label="a33" title="Oyunlar"
+            class="order-2 flex flex-col items-center justify-center gap-1.5 w-11 h-32 rounded-full bg-academic-900 dark:bg-academic-800 text-cream-100 border-2 border-cream-300/40 shadow-2xl hover:bg-academic-800 dark:hover:bg-academic-700 hover:w-12 transition-all duration-200 focus:outline-none -ml-1">
+            <i data-lucide="gamepad-2" class="w-4 h-4 text-charcoal-400"></i>
+            <span class="text-[10px] font-bold tracking-widest" style="writing-mode:vertical-rl; text-orientation:mixed;">OYUN</span>
+        </button>
+
+        <!-- Panel -->
+        <section id="oyun-panel" role="region" aria-label="Oyunlar" data-i18n-aria-label="a34"
+            class="order-1 hidden w-[330px] sm:w-[360px] bg-sage-50 dark:bg-academic-900 border border-cream-300/40 dark:border-academic-700 rounded-3xl rounded-r-none shadow-2xl overflow-hidden flex-col max-h-[88vh]">
+
+            <!-- Başlık (Sürükleme Tutamacı) -->
+            <div id="oyun-tutamac" title="Sürükleyerek taşı" data-i18n-title="a36"
+                class="px-4 py-3 bg-gradient-to-r from-academic-900 to-academic-700 dark:from-academic-800 dark:to-academic-900 text-cream-100 flex items-center justify-between gap-2 shrink-0 cursor-grab active:cursor-grabbing select-none touch-none">
+                <div class="flex items-center gap-2">
+                    <span class="flex flex-col gap-[2px] opacity-50">
+                        <span class="block w-3 h-[2px] bg-cream-100 rounded-full"></span>
+                        <span class="block w-3 h-[2px] bg-cream-100 rounded-full"></span>
+                        <span class="block w-3 h-[2px] bg-cream-100 rounded-full"></span>
+                    </span>
+                    <i data-lucide="gamepad-2" class="w-4 h-4 text-charcoal-300"></i>
+                    <h3 class="text-sm font-bold"><span data-i18n="t259">Oyun Merkezi</span></h3>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" onclick="oyunKonumSifirla()" aria-label="Paneli sağ kenara geri al" data-i18n-aria-label="a37"
+                        class="p-1.5 rounded-lg hover:bg-white/15 transition-colors focus:outline-none">
+                        <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" onclick="oyunPaneliAcKapa()" aria-label="Paneli kapat" data-i18n-aria-label="a35"
+                        class="p-1.5 rounded-lg hover:bg-white/15 transition-colors focus:outline-none">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Oyun Seçici (2 satır) -->
+            <div class="grid grid-cols-4 gap-1 p-2 bg-sage-100 dark:bg-academic-950/50 border-b border-academic-200 dark:border-academic-800 shrink-0">
+                <button type="button" data-oyun-btn="yilan" onclick="oyunSec('yilan')" class="px-1 py-1.5 rounded-lg text-[10px] font-bold transition-colors bg-academic-900 text-cream-100">🐍 <span data-i18n="t260">Yılan</span></button>
+                <button type="button" data-oyun-btn="xox" onclick="oyunSec('xox')" class="px-1 py-1.5 rounded-lg text-[10px] font-bold transition-colors text-academic-700 dark:text-academic-300 hover:bg-academic-100 dark:hover:bg-academic-800">⭕ <span data-i18n="t261">XOX</span></button>
+                <button type="button" data-oyun-btn="hafiza" onclick="oyunSec('hafiza')" class="px-1 py-1.5 rounded-lg text-[10px] font-bold transition-colors text-academic-700 dark:text-academic-300 hover:bg-academic-100 dark:hover:bg-academic-800">🃏 <span data-i18n="t262">Hafıza</span></button>
+                <button type="button" data-oyun-btn="reaksiyon" onclick="oyunSec('reaksiyon')" class="px-1 py-1.5 rounded-lg text-[10px] font-bold transition-colors text-academic-700 dark:text-academic-300 hover:bg-academic-100 dark:hover:bg-academic-800">⚡ <span data-i18n="t263">Refleks</span></button>
+                <button type="button" data-oyun-btn="mayin" onclick="oyunSec('mayin')" class="px-1 py-1.5 rounded-lg text-[10px] font-bold transition-colors text-academic-700 dark:text-academic-300 hover:bg-academic-100 dark:hover:bg-academic-800">💣 <span data-i18n="t283">Mayın</span></button>
+                <button type="button" data-oyun-btn="birles" onclick="oyunSec('birles')" class="px-1 py-1.5 rounded-lg text-[10px] font-bold transition-colors text-academic-700 dark:text-academic-300 hover:bg-academic-100 dark:hover:bg-academic-800">🔢 <span data-i18n="t284">2048</span></button>
+                <button type="button" data-oyun-btn="simon" onclick="oyunSec('simon')" class="px-1 py-1.5 rounded-lg text-[10px] font-bold transition-colors text-academic-700 dark:text-academic-300 hover:bg-academic-100 dark:hover:bg-academic-800">🎵 <span data-i18n="t285">Dizi</span></button>
+                <button type="button" data-oyun-btn="kelime" onclick="oyunSec('kelime')" class="px-1 py-1.5 rounded-lg text-[10px] font-bold transition-colors text-academic-700 dark:text-academic-300 hover:bg-academic-100 dark:hover:bg-academic-800">🔤 <span data-i18n="t286">Kelime</span></button>
+            </div>
+
+            <!-- Oyun Alanı -->
+            <div class="p-3 overflow-y-auto">
+                <p id="oyun-skor" class="text-center text-xs font-bold text-academic-700 dark:text-academic-300 mb-2 min-h-[1rem]" aria-live="polite"></p>
+
+                <!-- Yılan -->
+                <div id="oyun-yilan" class="oyun-alani">
+                    <canvas id="yilan-canvas" width="288" height="288" class="w-full rounded-xl bg-academic-950 touch-none block cursor-crosshair" aria-label="Yılan oyunu alanı" role="img"></canvas>
+                    <p class="text-[11px] text-center text-academic-600 dark:text-academic-400 mt-2"><span data-i18n="t264">Ok tuşları, fare veya parmakla sürükle</span></p>
+                    <div class="flex gap-2 mt-2">
+                        <button type="button" onclick="yilanBaslat()" class="flex-1 px-3 py-2 rounded-lg text-xs font-bold bg-charcoal-500 hover:bg-charcoal-400 text-cream-50 transition-colors"><span data-i18n="t265">Başlat</span></button>
+                        <button type="button" onclick="yilanDuraklat()" id="yilan-duraklat-btn" class="px-3 py-2 rounded-lg text-xs font-bold border border-academic-300 dark:border-academic-600 text-academic-700 dark:text-academic-300 transition-colors"><span data-i18n="t266">Duraklat</span></button>
+                    </div>
+                    <div class="flex items-center justify-between mt-2 text-[11px] font-semibold text-academic-600 dark:text-academic-400">
+                        <span><span data-i18n="t273">En iyi:</span> <span id="yilan-rekor">0</span></span>
+                        <span><span data-i18n="t274">Seviye:</span> <span id="yilan-seviye">1</span></span>
+                    </div>
+                </div>
+
+                <!-- XOX -->
+                <div id="oyun-xox" class="oyun-alani hidden">
+                    <div class="grid grid-cols-3 gap-2" id="xox-tahta" role="grid" aria-label="XOX tahtası"></div>
+                    <div class="flex items-center justify-between mt-2 text-[11px] font-semibold text-academic-600 dark:text-academic-400">
+                        <span><span data-i18n="t275">Kazandı:</span> <span id="xox-kazandi">0</span></span>
+                        <span><span data-i18n="t276">Berabere:</span> <span id="xox-berabere">0</span></span>
+                        <span><span data-i18n="t277">Kaybetti:</span> <span id="xox-kaybetti">0</span></span>
+                    </div>
+                    <div class="flex gap-2 mt-2">
+                        <button type="button" onclick="xoxYenile()" class="flex-1 px-3 py-2 rounded-lg text-xs font-bold bg-charcoal-500 hover:bg-charcoal-400 text-cream-50 transition-colors"><span data-i18n="t268">Yeniden Oyna</span></button>
+                        <button type="button" onclick="xoxZorlukDegistir()" id="xox-zorluk-btn" class="px-3 py-2 rounded-lg text-xs font-bold border border-academic-300 dark:border-academic-600 text-academic-700 dark:text-academic-300 transition-colors"><span data-i18n="t278">Zor</span></button>
+                    </div>
+                </div>
+
+                <!-- Hafıza -->
+                <div id="oyun-hafiza" class="oyun-alani hidden">
+                    <div class="grid grid-cols-4 gap-1.5" id="hafiza-tahta"></div>
+                    <div class="flex items-center justify-between mt-2 text-[11px] font-semibold text-academic-600 dark:text-academic-400">
+                        <span><span data-i18n="t279">Hamle:</span> <span id="hafiza-hamle">0</span></span>
+                        <span><span data-i18n="t280">Süre:</span> <span id="hafiza-sure">0 sn</span></span>
+                    </div>
+                    <div class="flex gap-2 mt-2">
+                        <button type="button" onclick="hafizaYenile()" class="flex-1 px-3 py-2 rounded-lg text-xs font-bold bg-charcoal-500 hover:bg-charcoal-400 text-cream-50 transition-colors"><span data-i18n="t270">Yeniden Karıştır</span></button>
+                        <button type="button" onclick="hafizaZorlukDegistir()" id="hafiza-zorluk-btn" class="px-3 py-2 rounded-lg text-xs font-bold border border-academic-300 dark:border-academic-600 text-academic-700 dark:text-academic-300 transition-colors"><span>4×4</span></button>
+                    </div>
+                </div>
+
+                <!-- Refleks -->
+                <div id="oyun-reaksiyon" class="oyun-alani hidden">
+                    <button type="button" id="reaksiyon-kutu" onclick="reaksiyonTikla()"
+                        class="w-full h-40 rounded-xl bg-academic-200 dark:bg-academic-800 text-academic-800 dark:text-academic-200 font-bold text-sm transition-colors flex flex-col items-center justify-center gap-2">
+                        <i data-lucide="mouse-pointer-click" class="w-6 h-6"></i>
+                        <span id="reaksiyon-metin" data-i18n="t271">Başlamak için tıkla</span>
+                    </button>
+                    <div class="flex items-center justify-between mt-2 text-[11px] font-semibold text-academic-600 dark:text-academic-400">
+                        <span><span data-i18n="t281">En iyi:</span> <span id="reaksiyon-rekor">—</span></span>
+                        <span><span data-i18n="t282">Son 5:</span> <span id="reaksiyon-gecmis">—</span></span>
+                    </div>
+                </div>
+
+                <!-- Mayın Tarlası -->
+                <div id="oyun-mayin" class="oyun-alani hidden">
+                    <div class="flex items-center justify-between mb-2 text-[11px] font-semibold text-academic-600 dark:text-academic-400">
+                        <span><span data-i18n="t287">Mayın:</span> <span id="mayin-kalan">10</span></span>
+                        <span><span data-i18n="t280">Süre:</span> <span id="mayin-sure">0 sn</span></span>
+                    </div>
+                    <div id="mayin-tahta" class="grid gap-[3px] select-none"></div>
+                    <div class="flex gap-2 mt-2">
+                        <button type="button" onclick="mayinYenile()" class="flex-1 px-3 py-2 rounded-lg text-xs font-bold bg-charcoal-500 hover:bg-charcoal-400 text-cream-50 transition-colors"><span data-i18n="t288">Yeni Oyun</span></button>
+                        <button type="button" onclick="mayinBayrakModu()" id="mayin-bayrak-btn" class="px-3 py-2 rounded-lg text-xs font-bold border border-academic-300 dark:border-academic-600 text-academic-700 dark:text-academic-300 transition-colors">🚩</button>
+                    </div>
+                    <p class="text-[11px] text-center text-academic-600 dark:text-academic-400 mt-2"><span data-i18n="t289">Tıkla: aç · Sağ tık: bayrak</span></p>
+                </div>
+
+                <!-- 2048 -->
+                <div id="oyun-birles" class="oyun-alani hidden">
+                    <div id="birles-tahta" class="grid grid-cols-4 gap-2 p-2 rounded-xl bg-academic-200 dark:bg-academic-800"></div>
+                    <div class="flex gap-2 mt-2">
+                        <button type="button" onclick="birlesYenile()" class="flex-1 px-3 py-2 rounded-lg text-xs font-bold bg-charcoal-500 hover:bg-charcoal-400 text-cream-50 transition-colors"><span data-i18n="t288">Yeni Oyun</span></button>
+                    </div>
+                    <p class="text-[11px] text-center text-academic-600 dark:text-academic-400 mt-2"><span data-i18n="t290">Ok tuşları veya kaydırarak birleştir</span></p>
+                </div>
+
+                <!-- Simon (Dizi) -->
+                <div id="oyun-simon" class="oyun-alani hidden">
+                    <div class="grid grid-cols-2 gap-2 max-w-[220px] mx-auto">
+                        <button type="button" data-simon="0" onclick="simonTikla(0)" class="h-24 rounded-2xl bg-sage-600 opacity-70 hover:opacity-100 transition-all" aria-label="Yeşil"></button>
+                        <button type="button" data-simon="1" onclick="simonTikla(1)" class="h-24 rounded-2xl bg-charcoal-500 opacity-70 hover:opacity-100 transition-all" aria-label="Turuncu"></button>
+                        <button type="button" data-simon="2" onclick="simonTikla(2)" class="h-24 rounded-2xl bg-academic-500 opacity-70 hover:opacity-100 transition-all" aria-label="Mavi"></button>
+                        <button type="button" data-simon="3" onclick="simonTikla(3)" class="h-24 rounded-2xl bg-cream-500 opacity-70 hover:opacity-100 transition-all" aria-label="Sarı"></button>
+                    </div>
+                    <button type="button" onclick="simonBaslat()" class="w-full mt-3 px-3 py-2 rounded-lg text-xs font-bold bg-charcoal-500 hover:bg-charcoal-400 text-cream-50 transition-colors"><span data-i18n="t291">Diziyi Başlat</span></button>
+                    <p class="text-[11px] text-center text-academic-600 dark:text-academic-400 mt-2"><span data-i18n="t292">Yanan sırayı tekrarla</span></p>
+                </div>
+
+                <!-- Kelime -->
+                <div id="oyun-kelime" class="oyun-alani hidden">
+                    <div id="kelime-izgara" class="flex flex-col items-center gap-1.5 mb-2"></div>
+                    <input id="kelime-giris" type="text" maxlength="5" autocomplete="off" placeholder="KELİME"
+                        class="w-full px-3 py-2 rounded-lg text-center text-lg font-extrabold tracking-[0.3em] uppercase bg-academic-100 dark:bg-academic-800 border border-academic-300 dark:border-academic-600 text-academic-900 dark:text-cream-100 focus:outline-none focus:ring-2 focus:ring-charcoal-500" aria-label="5 harfli tahmin" />
+                    <button type="button" onclick="kelimeTahmin()" class="w-full mt-2 px-3 py-2 rounded-lg text-xs font-bold bg-charcoal-500 hover:bg-charcoal-400 text-cream-50 transition-colors"><span data-i18n="t293">Tahmin Et</span></button>
+                    <p class="text-[11px] text-center text-academic-600 dark:text-academic-400 mt-2"><span data-i18n="t294">5 harfli kelimeyi 6 denemede bul</span></p>
+                </div>
+            </div>
+        </section>
+    </div>
+

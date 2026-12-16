@@ -1,0 +1,180 @@
+        <!-- ==================== 6. SAYFA: SIKÇA SORULAN SORULAR ==================== -->
+        <div id="page-sss" class="page-view hidden">
+            <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                    <span class="text-xs font-bold tracking-widest text-charcoal-700 dark:text-cream-300 uppercase"><span data-i18n="t295">Sıkça Sorulan Sorular</span></span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-academic-900 dark:text-academic-50 tracking-tight"><span data-i18n="t296">Merak Edilenler</span></h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-charcoal-800 via-sage-500 to-cream-300 mx-auto rounded-full"></div>
+                    <p class="text-academic-600 dark:text-academic-400 text-sm sm:text-base"><span data-i18n="t297">Akademik geçmiş, projeler ve iş birliği hakkında en sık sorulan sorular.</span></p>
+                </div>
+
+                <!-- Arama -->
+                <div class="mb-6">
+                    <label for="sss-arama" class="sr-only">Sorularda ara</label>
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-academic-400 pointer-events-none"></i>
+                        <input id="sss-arama" type="search" oninput="sssFiltrele(this.value)"
+                            placeholder="Sorularda ara..." data-i18n-ph="p6"
+                            class="w-full pl-11 pr-4 py-3 rounded-xl text-sm bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 text-academic-900 dark:text-academic-50 focus:outline-none focus:ring-2 focus:ring-charcoal-500 transition-all" />
+                    </div>
+                    <p id="sss-sonuc" class="text-xs text-academic-500 dark:text-academic-400 mt-2" aria-live="polite"></p>
+                </div>
+
+                <!-- Sorular (akordeon) -->
+                <div id="sss-liste" class="space-y-3 stagger-2">
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t298">Cemile Çövüt kimdir ve ne okuyor?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t299">Zonguldak Bülent Ecevit Üniversitesi Bilişim Sistemleri ve Teknolojileri bölümünde lisans öğrencisiyim. Veri tabanı mimarisi, sistem analizi ve modern yazılım geliştirme alanlarında çalışıyorum; lisansüstü eğitimle veri bilimi ve yapay zeka alanında uzmanlaşmayı hedefliyorum.</span></p>
+                        </div>
+                    </div>
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t300">Hangi projeleri geliştirdi?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5 space-y-2">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t301">Öğrenci Bilgi ve Ders Kayıt Otomasyon Sistemi (C# / MS SQL), Kütüphane Kaynak Takip Veri Tabanı (3NF), Bilişim Sistemlerinde Veri Güvenliği ve KVKK raporu, yapay zeka destekli karar mekanizmaları araştırması ve e-ticaret veri ambarı modeli başlıca çalışmalarımdır.</span></p>
+                            <button onclick="navigateTo('page-projects')" class="inline-flex items-center gap-1.5 text-xs font-bold text-charcoal-700 dark:text-charcoal-400 hover:underline">
+                                <span data-i18n="t302">Tüm projeleri gör</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t303">Hangi programlama dillerini ve teknolojileri biliyor?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5 space-y-2">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t304">Python (veri analizi), C# ve nesne yönelimli programlama, JavaScript, HTML5/CSS3 ve Tailwind. Veri tarafında PostgreSQL, MS SQL ve MySQL; araç olarak Git, GitHub, LaTeX/Overleaf, UML ve Postman kullanıyorum.</span></p>
+                            <button onclick="navigateTo('page-skills')" class="inline-flex items-center gap-1.5 text-xs font-bold text-charcoal-700 dark:text-charcoal-400 hover:underline">
+                                <span data-i18n="t305">Yetkinlikleri gör</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t306">Staj veya iş birliği için müsait mi?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5 space-y-2">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t307">Evet. Staj, yarı zamanlı proje çalışması ve akademik araştırma iş birliklerine açığım. Veri analizi, veri tabanı tasarımı ve sistem analizi konularında ekip çalışmalarına katkı sağlayabilirim.</span></p>
+                            <button onclick="navigateTo('page-contact')" class="inline-flex items-center gap-1.5 text-xs font-bold text-charcoal-700 dark:text-charcoal-400 hover:underline">
+                                <span data-i18n="t308">İletişime geç</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t309">Özgeçmişine nasıl ulaşabilirim?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5 space-y-2">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t310">Üst menüdeki "CV Görüntüle" düğmesinden akademik özgeçmişimi açabilir, yazdırabilir veya PDF olarak kaydedebilirsiniz. Ayrıca e-posta ile talep edebilirsiniz.</span></p>
+                            <button onclick="openCvModal()" class="inline-flex items-center gap-1.5 text-xs font-bold text-charcoal-700 dark:text-charcoal-400 hover:underline">
+                                <span data-i18n="t311">CV'yi aç</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t312">Bu siteyi kendisi mi geliştirdi?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t313">Evet, site HTML5, Tailwind CSS ve saf JavaScript ile tek dosya olarak geliştirildi. Sunucu tarafı gerektirmeyen hafif bir mimari kullanıldı; erişilebilirlik ve çok dilli destek de eklendi.</span></p>
+                        </div>
+                    </div>
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t314">Sayfadaki yapay zeka asistanı ne yapıyor?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t315">Sol alttaki asistan; akademik geçmiş, projeler, yetkinlikler ve iletişim bilgileri hakkında soruları yanıtlar. Ayrıca günlük hayat, teknoloji ve eğitim konularında da yardımcı olur. Bilmediği bir konuda tahmin yürütmek yerine bunu açıkça söyler.</span></p>
+                        </div>
+                    </div>
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t316">Siteyi hangi dillerde okuyabilirim?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t317">Türkçe, İngilizce, Almanca ve Arapça olmak üzere dört dilde okunabilir. Sağ üstteki dil düğmesinden değiştirebilirsiniz; Arapça seçildiğinde sayfa sağdan sola düzene geçer.</span></p>
+                        </div>
+                    </div>
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t318">İletişim formu gerçekten çalışıyor mu?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t319">Form şu anda bir demo akışıyla çalışıyor: alanları doğrular ve gönderim onayı gösterir, ancak mesajı e-posta olarak iletmez. Doğrudan ulaşmak için cemilecovut2006@gmail.com adresini kullanabilirsiniz.</span></p>
+                        </div>
+                    </div>
+
+                    <div class="sss-kart rounded-2xl bg-sage-50 dark:bg-academic-900 border border-academic-200 dark:border-academic-800 overflow-hidden transition-colors hover:border-charcoal-400/60">
+                        <button type="button" onclick="sssAcKapa(this)" aria-expanded="false"
+                            class="sss-baslik w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-academic-900 dark:text-academic-50"><span data-i18n="t320">Sağdaki oyun paneli ne işe yarıyor?</span></span>
+                            <i data-lucide="chevron-down" class="sss-ok w-5 h-5 shrink-0 text-charcoal-600 dark:text-charcoal-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="sss-icerik hidden px-5 pb-5">
+                            <p class="text-sm text-academic-600 dark:text-academic-300 leading-relaxed"><span data-i18n="t321">Ziyaretçilerin mola verirken oynayabileceği sekiz küçük oyun içeriyor: Yılan, XOX, Hafıza, Refleks, Mayın Tarlası, 2048, Simon ve Kelime. Paneli başlığından tutup fareyle istediğiniz yere taşıyabilirsiniz.</span></p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bulunamadı -->
+                <div id="sss-bos" class="hidden text-center py-10">
+                    <i data-lucide="search-x" class="w-10 h-10 mx-auto text-academic-400 mb-3"></i>
+                    <p class="text-sm font-semibold text-academic-700 dark:text-academic-300"><span data-i18n="t322">Aradığınız soru bulunamadı.</span></p>
+                    <p class="text-xs text-academic-500 dark:text-academic-400 mt-1"><span data-i18n="t323">Farklı bir kelimeyle deneyin veya doğrudan iletişime geçin.</span></p>
+                </div>
+
+                <!-- Alt çağrı -->
+                <div class="mt-10 p-6 rounded-2xl bg-academic-900 dark:bg-academic-800 text-cream-100 text-center space-y-3">
+                    <h3 class="text-base sm:text-lg font-bold"><span data-i18n="t324">Sorunuzun cevabını bulamadınız mı?</span></h3>
+                    <p class="text-xs sm:text-sm text-cream-200/85"><span data-i18n="t325">Doğrudan yazabilir ya da sol alttaki yapay zeka asistanına sorabilirsiniz.</span></p>
+                    <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button onclick="navigateTo('page-contact')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-charcoal-500 hover:bg-charcoal-400 text-cream-50 transition-colors">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="t326">İletişime geç</span>
+                        </button>
+                        <button onclick="toggleChatbot()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-cream-300/40 hover:bg-white/10 transition-colors">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="t327">Asistana sor</span>
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
